@@ -50,3 +50,36 @@ module add jaspy
 source ~/envs/coast/bin/activate
 python sample_script_mean_profile.py $SLURM_ARRAY_TASK_ID
 ```
+
+Output analysis files contain:
+
+1. Extracted profiles at observation locations/times at model depths.
+2. Extracted profiles at observation locations/times interpolated (linearly) onto observation depths.
+3. Anomalies/Errors between model and obs at observation depths.
+4. 'Surface' errors defined by taking the mean of some top depths.
+5. 'Bottom' errors defined by taking the mean of some bottom depths (according to model bathymetry).
+
+### Concatenate Output 
+
+Output from the previous step will be into monthly files. These files should be concatenated into a single analysis file before regional analysis.
+
+### Regional Analysis
+
+The output from `analyse_ts_per_file()` can be averaged into regional sections of the model domain using analyse_ts_regional. This routine is useful for creating 'mean' profiles or mean errors in different regional basins. The routine:
+
+```
+def analyse_ts_regional(fn_nemo_domain, fn_extracted, fn_out, ref_depth,
+                        regional_masks=[], region_names=[]):
+
+INPUTS:
+     fn_nemo_domain. (str)   : Absolute path to NEMO domain_cfg.nc
+     fn_extracted    (str)   : Absolute path to single analysis file
+     fn_out          (str)   : Absolute path to desired output file
+     ref_depth.      (array) : 1D array describing the reference depths onto which model and observations will be interpolated
+     regional_masks. (list)  : List of 2D bool arrays describing averaging regions. Each array should have same shape as model domain. True 
+                               indicates a model point within the defined region. Will always do a 'Whole Domain' region, even when undefined.
+     region_names.   (list)  : List of strings. Names for each region in regional masks.
+
+```
+
+This routine is performed per file pair (NEMO and EN4 for a specific month) and should be used as part of a larger looping process over each mont
