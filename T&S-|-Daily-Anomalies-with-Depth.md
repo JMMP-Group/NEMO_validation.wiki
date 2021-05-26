@@ -18,10 +18,12 @@ Extract model data at EN4 locations and times, and calculate errors/ anomalies. 
 
 *Inputs*
 
-`def analyse_ts_per_file(fn_nemo_data, fn_nemo_domain, fn_en4, fn_out,
+```
+def analyse_ts_per_file(fn_nemo_data, fn_nemo_domain, fn_en4, fn_out,
                         run_name = 'Undefined', surface_def=5, bottom_def=10,
                         dist_crit=5, n_obs_levels=400,
-                        model_frequency='daily', instant_data=False):`
+                        model_frequency='daily', instant_data=False):
+```
 
 
 
