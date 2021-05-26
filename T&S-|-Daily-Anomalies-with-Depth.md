@@ -14,7 +14,7 @@ See below for more information and examples on each step.
 
 ### `analyse_ts_per_file()`. 
 
-Extract model data at EN4 locations and times, and calculate errors/ anomalies. Inputs to this routine are a monthly model file and a corresponding monthly EN4 file. It will interpolate the model onto EN4 using a nearest neighbour approach both in time and space. The model will also be interpolated onto observation depths. Output files contain extracted model profiles both on the original and observation depths. This routine is performed per file pair (NEMO and EN4 for a specific month) and should be used as part of a larger looping process over each month. This could be in serial or in parallel (recommended for higher larger datasets). 
+Extract model data at EN4 locations and times, and calculate errors/ anomalies. Inputs to this routine are a monthly model file and a corresponding monthly EN4 file. It will interpolate the model onto EN4 using a nearest neighbour approach both in time and space. The model will also be interpolated onto observation depths. Output files contain extracted model profiles both on the original and observation depths. 
 
 *Inputs*
 
@@ -35,9 +35,9 @@ INPUTS:
                             point is too far from obs point. [default=5km]
 ```
 
+This routine is performed per file pair (NEMO and EN4 for a specific month) and should be used as part of a larger looping process over each month. This could be in serial or in parallel (recommended for higher larger datasets). For serial analysis, you just need a list of input files and output files to feed to this routine in a loop. 
 
-
-An additional script is in this repository for helping to run this in parallel: `sample_par_analyse_ts_per_file()`. This script can be passed a single index (from the command line), which it will use to find the correct NEMO-EN4 file pair and then pass them to `analyse_ts_per_file()`. The top part of this script should be modified to match your directory structure and then submitted to a job-array type system (e.g. SLURM job-arrays). For example, using SLURM on JASMIN:
+For parallel analysis, an additional script is available in this repository to help: `sample_par_analyse_ts_per_file()`. This script can be passed a single index (from the command line), which it will use to find the correct NEMO-EN4 file pair and then pass them to `analyse_ts_per_file()`. The top part of this script should be modified to match your directory structure and then submitted to a job-array type system (e.g. SLURM job-arrays). For example, using SLURM on JASMIN:
 
 ```
 #!/bin/bash 
