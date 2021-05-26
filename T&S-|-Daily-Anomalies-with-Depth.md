@@ -1,1 +1,11 @@
-empty
+*Required Model Data:* Daily model means at all depths, in monthly files. If files are daily, they need to be concatenated into monthly files first.
+
+*Required Obs Data:* EN4 profile data in monthly files.
+
+This set of files can be used for calculating daily anomalies (EN4 vs model mean) at all depths. Higher frequency model output is avoided due to high storage requirements for high resolution models. 'Mean' profiles and errors with depth can then be derived for user specified regions, or for an entire domain.
+
+There are three steps involved for this analysis. 
+
+# 1. `analyse_ts_per_file()`. 
+
+Extract model data at EN4 locations and times, and calculate errors/ anomalies. Inputs to this routine are a monthly model file and a corresponding monthly EN4 file. It will interpolate the model onto EN4 using a nearest neighbour approach both in time and space. The model will also be interpolated onto observation depths. Output files contain extracted model profiles both on the original and observation depths. This routine is performed per file pair (NEMO and EN4 for a specific month) and should be used as part of a larger looping process over each month. This could be in serial or in parallel (recommended for higher larger datasets). 
