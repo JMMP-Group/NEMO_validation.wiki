@@ -6,6 +6,10 @@ This set of files can be used for calculating daily anomalies (EN4 vs model mean
 
 There are three steps involved for this analysis. 
 
-# 1. `analyse_ts_per_file()`. 
+1. Extract model data and do some basic analysis using `analyse_ts_per_file()`.
+2. Concatenate output into single file using a tool such as `nco` or `cdo`.
+3. Average the concatenated analysis into regional analyses using `analyse_ts_regional()`.
+
+## `analyse_ts_per_file()`. 
 
 Extract model data at EN4 locations and times, and calculate errors/ anomalies. Inputs to this routine are a monthly model file and a corresponding monthly EN4 file. It will interpolate the model onto EN4 using a nearest neighbour approach both in time and space. The model will also be interpolated onto observation depths. Output files contain extracted model profiles both on the original and observation depths. This routine is performed per file pair (NEMO and EN4 for a specific month) and should be used as part of a larger looping process over each month. This could be in serial or in parallel (recommended for higher larger datasets). 
