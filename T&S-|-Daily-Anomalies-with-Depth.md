@@ -21,8 +21,18 @@ Extract model data at EN4 locations and times, and calculate errors/ anomalies. 
 ```
 def analyse_ts_per_file(fn_nemo_data, fn_nemo_domain, fn_en4, fn_out,
                         run_name = 'Undefined', surface_def=5, bottom_def=10,
-                        dist_crit=5, n_obs_levels=400,
-                        model_frequency='daily', instant_data=False):
+                        dist_crit=5):
+
+INPUTS:
+     fn_nemo_data (str)   : Absolute filename to a monthly nemo file containing daily mean data.
+     fn_nemo_domain (str) : Absolute filepath to corresponding NEMO domain_cfg.nc
+     fn_en4 (str)         : Absolute filepath to monthly EN4 profile data file.
+     fn_out (str)         : Absolute filepath for desired output file.
+     run_name (str)       : Name of run. [default='Undefined']
+     surface_def (float)  : Depth of surface for averaging surface variables [default=5m]
+     bottom_def (float)   : Distance from bottom for defining bottom variable averaging [default=10m]
+     dist_crit (float)    : Distance at which to omit datapoints if the resulting interpolated
+                            point is too far from obs point. [default=5km]
 ```
 
 
