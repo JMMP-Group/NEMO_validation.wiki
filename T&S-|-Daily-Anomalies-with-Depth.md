@@ -82,4 +82,4 @@ INPUTS:
 
 ```
 
-This routine is performed per file pair (NEMO and EN4 for a specific month) and should be used as part of a larger looping process over each mont
+This routine will identify with locations lie within the regional mask and average over all profiles. This will output a single averaged file. Regional masks can be defined by the user manually. COAsT also contains some routines for creating AMM15 masks.
