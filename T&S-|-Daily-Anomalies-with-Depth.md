@@ -25,4 +25,16 @@ Extract model data at EN4 locations and times, and calculate errors/ anomalies. 
 
 
 
-An additional script is in this repository for helping to run this in parallel: `sample_par_analyse_ts_per_file()`. This script can be passed a single index (from the command line), which it will use to find the correct NEMO-EN4 file pair and then pass them to `analyse_ts_per_file()`. The top part of this script should be modified to match your directory structure and then submitted to a job-array type system (e.g. SLURM job-arrays).
+An additional script is in this repository for helping to run this in parallel: `sample_par_analyse_ts_per_file()`. This script can be passed a single index (from the command line), which it will use to find the correct NEMO-EN4 file pair and then pass them to `analyse_ts_per_file()`. The top part of this script should be modified to match your directory structure and then submitted to a job-array type system (e.g. SLURM job-arrays). For example, using SLURM on JASMIN:
+
+```
+#!/bin/bash 
+#SBATCH --partition=short-serial 
+#SBATCH -o %A_%a.out
+#SBATCH -e %A_%a.err
+#SBATCH --time=30:00
+#SBATCH --array=1-132%10
+module add jaspy
+source ~/envs/coast/bin/activate
+python sample_script_mean_profile.py $SLURM_ARRAY_TASK_ID
+```
