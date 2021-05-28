@@ -28,7 +28,7 @@ import validate_ts_en4_hourly
 3. Run analyse_hourly_en4
 
 ```
-class analyse_ts_hourly_en4():
+class analyse_and_extract():
     
     def __init__(self, fn_nemo_data, fn_nemo_domain, fn_en4, fn_out, 
                  surface_def=2, bottom_def=10,
@@ -52,10 +52,10 @@ class analyse_ts_hourly_en4():
 
 This does the extraction, error calculation and surface/bottom averaging of EN4 data. These new derived variables and extracted values will be saved to an analysis file (fn_out).
 
-3. Do regional averaging
+3. Do regional averaging by calling `analyse_regional()`:
 
 ```
-def analyse_ts_regional(fn_stats, fn_nemo_domain, fn_out, 
+def analyse_regional(fn_stats, fn_nemo_domain, fn_out, 
                        regional_masks=[], region_names=[]):
                        
     '''
@@ -73,6 +73,9 @@ def analyse_ts_regional(fn_stats, fn_nemo_domain, fn_out,
      region_names (list)   : List of strings, the names used for each region.
     '''
 ```
+
+Given some region definitions (which are boolean arrays), this will calculate average errors and CRPS for specified regions.
+COAsT already contains some routines for helping with the creation of these masks. These tools are in the `MASK_MAKER` class. See the COAsT website for more information.
 
 
 
