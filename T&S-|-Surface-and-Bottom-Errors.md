@@ -101,4 +101,10 @@ class radius_means():
         '''
 ```
 
+## Notes & Considerations
+
+1. Model output file should contain variables with names: votemper_top, votemper_bot, vosaline_top, vosaline_bot.
+2. These scripts use the time variable `time_instant`, not `time_counter`.
+
+
 
