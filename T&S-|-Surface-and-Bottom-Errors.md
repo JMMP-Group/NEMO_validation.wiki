@@ -82,6 +82,7 @@ COAsT already contains some routines for helping with the creation of these mask
 
 4. If spatial smoothing is desired, the `radius_means` routine can be used on the analysis file:
 
+```
 class radius_means():
     def __init__(self, fn_stats, fn_out, grid_lon, grid_lat, 
                  radius=10):
@@ -98,6 +99,6 @@ class radius_means():
          grid_lat (array): 1D array contain latitude values of grid
          radius (float)  : Radius over which to average in km
         '''
-
+```
 
 
