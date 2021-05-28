@@ -28,7 +28,7 @@ import validate_ts_en4_hourly
 
 2. Define your file paths, regional masks (if using) and model run name (see sample script).
 
-3. Run analyse_hourly_en4
+3. Run `analyse_and_extract()`
 
 ```
 class analyse_and_extract():
@@ -53,7 +53,7 @@ class analyse_and_extract():
         '''
 ```
 
-This does the extraction, error calculation and surface/bottom averaging of EN4 data. These new derived variables and extracted values will be saved to an analysis file (fn_out).
+This does the extraction, error calculation and surface/bottom averaging of EN4 data. These new derived variables and extracted values will be saved to an analysis file (`fn_out`).
 
 3. Do regional averaging by calling `analyse_regional()`:
 
@@ -79,6 +79,23 @@ def analyse_regional(fn_stats, fn_nemo_domain, fn_out,
 
 Given some region definitions (which are boolean arrays), this will calculate average errors and CRPS for specified regions.
 COAsT already contains some routines for helping with the creation of these masks. These tools are in the `MASK_MAKER` class. See the COAsT website for more information.
+
+4. If spatial smoothing is desired, the `radius_means` routine can be used on the analysis file:
+
+```
+        '''
+        For a set of specified longitudes and latitudes, will calculate the mean of all
+        statistics within a specified radius. This will have a smoothing effect on 
+        profile data (horizontal smoothing).
+        
+        INPUTS
+         fn_stats (str)  : Absolute path to statistics/extracted data file
+         fn_out (str)    : Absolute path to desired output file
+         grid_lon (array): 1D array containing longitude values of grid
+         grid_lat (array): 1D array contain latitude values of grid
+         radius (float)  : Radius over which to average in km
+        '''
+```
 
 
 
